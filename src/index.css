@@ -1,11 +1,35 @@
 :root {
   --bg: #0f0f14;
+  --bg-2: #0c0c12;
   --card: #16161d;
-  --border: #2a2a35;
+  --card-elevated: #1c1c26;
+  --border: #2a2a38;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-bright: rgba(255, 255, 255, 0.12);
   --text: #e8e8ed;
+  --text-dim: #c4c4d0;
   --muted: #9898a6;
   --accent: #6366f1;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --accent-2: #818cf8;
+  --accent-3: #a5b4fc;
+  --accent-dim: rgba(99, 102, 241, 0.12);
+  --accent-glow: rgba(99, 102, 241, 0.3);
+  --accent-bright: rgba(99, 102, 241, 0.55);
+  --purple: #7c3aed;
+  --purple-dim: rgba(124, 58, 237, 0.2);
+  --green: #34d399;
+  --green-dim: rgba(52, 211, 153, 0.15);
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.65);
+  --shadow-accent: 0 8px 32px rgba(99, 102, 241, 0.2);
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
   line-height: 1.5;
   font-weight: 400;
   color: var(--text);
@@ -16,14 +40,21 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
+*, *::before, *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg);
 }
 
 #root {
@@ -33,19 +64,49 @@ body {
 a {
   color: var(--accent);
   text-decoration: none;
+  transition: color 0.2s;
 }
 
 a:hover {
-  color: #818cf8;
+  color: var(--accent-2);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
 }
 
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f8f9fc;
+    --bg: #f0f0f8;
+    --bg-2: #e8e8f2;
     --card: #ffffff;
-    --border: #e2e8f0;
-    --text: #1e293b;
-    --muted: #64748b;
+    --card-elevated: #f5f5ff;
+    --border: #e0e0ee;
+    --border-subtle: rgba(0, 0, 0, 0.06);
+    --border-bright: rgba(0, 0, 0, 0.12);
+    --text: #1a1a2e;
+    --text-dim: #3a3a5a;
+    --muted: #6060a0;
     --accent: #4f46e5;
+    --accent-2: #6366f1;
+    --accent-3: #818cf8;
+    --accent-dim: rgba(79, 70, 229, 0.08);
+    --accent-glow: rgba(79, 70, 229, 0.2);
+    --accent-bright: rgba(79, 70, 229, 0.45);
+    --purple: #7c3aed;
+    --purple-dim: rgba(124, 58, 237, 0.1);
   }
 }
