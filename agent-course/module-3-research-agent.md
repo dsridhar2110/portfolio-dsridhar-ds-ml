@@ -30,7 +30,7 @@ This is called **iterative deepening** — the agent loops until it has enough i
 
 ### Build the Researcher
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"Create a Python file called `research_agent.py` in module-3. Build a LangGraph agent with the following nodes: (1) `decompose` — takes the user's research question and uses the LLM to break it into 3-4 specific sub-questions. (2) `search` — for each sub-question, runs a DuckDuckGo web search and collects results. (3) `read` — for the top result of each sub-question, fetches and extracts the page text using requests and BeautifulSoup. (4) `evaluate` — asks the LLM: 'Do I have enough information to answer the original question thoroughly? If not, what gaps remain?' Returns either 'sufficient' or a list of follow-up searches. (5) `synthesise` — combines all collected information into a structured research brief with sections: Summary, Key Findings, Evidence, Limitations, and Further Reading. Use StateGraph with a typed state dictionary. Add a conditional edge: if evaluate says 'sufficient', go to synthesise; if not, loop back to search with the gap queries (max 2 loops). Load API key from .env."_
 
 > 💬 **Follow-up Cursor Prompt**
@@ -50,7 +50,7 @@ python research_agent.py "what is LangGraph and how does it differ from LangChai
 
 ### Turn It Into an AgentSkill
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"Convert my research\_agent.py into an OpenClaw AgentSkill. Create a TypeScript file `research-agent.ts` in the OpenClaw extensions/tools folder. The skill name is 'research\_topic', description: 'Performs deep autonomous web research on any topic and returns a structured brief with key findings, evidence, and sources.' It takes one required string parameter 'topic'. The handler should: spawn a Python subprocess running research\_agent.py with the topic as an argument (use Node.js child\_process), wait for the output, and return the resulting brief as a string. Also update research\_agent.py to accept the topic as a command-line argument (sys.argv[1]) and print the brief to stdout instead of saving to a file."_
 
 Restart OpenClaw and test in Telegram:
@@ -63,12 +63,12 @@ Restart OpenClaw and test in Telegram:
 
 ### Improve the Output
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"Update the `synthesise` node in research\_agent.py to produce a better-structured output. The research brief should be formatted as: (1) A one-paragraph executive summary at the top. (2) Key Findings as numbered bullet points, each with a cited source URL. (3) A section called 'What This Means For You' — using the context that this is for a data scientist and AI engineer actively job hunting, make the findings personally relevant. (4) A confidence score (Low/Medium/High) with one sentence explaining why. (5) Three suggested follow-up questions to dig deeper."_
 
 ### Portfolio Case Study Entry
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"Write a case study entry for my portfolio's projectCaseStudies.js file for a project called 'research-agent'. Use these sections: summary (what the project does in one sentence), problem (why manual research is slow and shallow), methodology (LangGraph state machine, iterative deepening, multi-source synthesis), results (concrete outcomes — e.g. reduces research time from 2 hours to 3 minutes, always cites sources), valueAdd (business impact — faster competitive intelligence, market research, technical learning). Make it sound like a real case study a senior engineer would be proud of."_
 
 ---

@@ -29,9 +29,9 @@ All of this happens in a loop called the **ReAct loop** (Reason → Act → Obse
 
 ### Build It: Step 1 — The Search Tool
 
-Open Cursor in `~/agent-course/module-1` and use this prompt:
+In Cursor, click on the `module-1` folder in the Explorer panel (left sidebar) to make it the active context. Open Cursor Agent with `Cmd+I`, confirm the dropdown says "Agent", then paste:
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"Create a file called `tools.py`. Define three LangChain tools using the @tool decorator: (1) `web_search(query: str)` — uses DuckDuckGo to search the web and returns the top 3 results as formatted text with title, link, and snippet. (2) `calculate(expression: str)` — safely evaluates a mathematical expression using Python's eval with a restricted namespace and returns the result as a string. (3) `get_current_date()` — returns today's date as a formatted string. Add docstrings to each function — LangChain uses these docstrings to explain the tool to the LLM, so make them clear and descriptive."_
 
 Read the generated code carefully. Notice:
@@ -41,13 +41,14 @@ Read the generated code carefully. Notice:
 
 ### Build It: Step 2 — The Agent
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"Create a file called `agent.py`. Import the tools from tools.py. Using LangChain, create a ReAct agent with the following: (1) Use ChatOpenAI with model gpt-4o-mini (cheaper for testing). (2) Load the API key from a .env file using python-dotenv. (3) Give the agent a system prompt that says it is a research assistant named DS, it is precise and cites its sources, and it always states if it's unsure about something. (4) Use the three tools from tools.py. (5) Add conversation memory using ConversationBufferWindowMemory with k=5 (last 5 exchanges). (6) Create a main() function that runs a loop: user types a message, agent responds, until user types 'quit'. Print the agent's response clearly."_
 
 > 💬 **Follow-up Cursor Prompt (run this after seeing the code)**
 > _"Add verbose=True to the agent so I can see its reasoning steps — which tools it calls and what it gets back. This is for learning purposes."_
 
-Run it:
+In Cursor's terminal (`Ctrl+``), run:
+
 ```bash
 cd ~/agent-course/module-1
 source ../venv/bin/activate
@@ -75,12 +76,12 @@ Try these inputs and observe what happens:
 2. Ask something ambiguous: _"Who won?"_
 3. Ask something it definitely can't do: _"Book me a flight to London"_
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"In agent.py, improve the system prompt to handle these edge cases better: (1) When asked about very recent events, it should state its search results may be a few days old. (2) When a query is ambiguous, it should ask a clarifying question before searching. (3) When asked to do something outside its capabilities, it should explain clearly what it can and can't do. Update the system prompt to reflect all three."_
 
 ### Exercise: Add a New Tool
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"In tools.py, add a new tool called `read_webpage(url: str)`. It should: use the requests library to fetch the page, use BeautifulSoup to extract the main text content (stripping scripts, styles, and nav elements), truncate to 2000 characters, and return the cleaned text. Add a clear docstring. Then add this tool to the agent in agent.py."_
 
 Test it: _"Go to https://en.wikipedia.org/wiki/Machine_learning and summarise the introduction in 3 bullet points"_
@@ -99,12 +100,12 @@ There are two types of memory you'll use constantly:
 
 ### Add Conversation Saving
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"Update agent.py to add conversation persistence: (1) At the start of each session, load previous conversation history from a JSON file called `conversation_history.json` if it exists. (2) At the end of each user-agent exchange, append the pair to this file. (3) At startup, print how many previous conversations are loaded. (4) Add a command `/clear` that wipes the history file and starts fresh. (5) Add a command `/history` that prints the last 5 exchanges."_
 
 ### Final Challenge: Give It a Persona
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"Rewrite the system prompt in agent.py to give the agent a stronger, more specific persona: it is a research assistant built by and for a Data Scientist named Deekshita. It specialises in data science, machine learning, agentic AI, and job market insights. It speaks in a direct, confident tone — concise but thorough. It always cites sources when it uses web search. It knows Deekshita is actively looking for roles in agentic AI and data science, so when relevant, it flags industry trends and job market observations."_
 
 ---
@@ -131,6 +132,8 @@ Before moving to Module 2:
 - [ ] You can explain to yourself what a system prompt is and why it matters
 - [ ] Push your module-1 folder to a new GitHub repo called `agent-projects`
 
+In Cursor's terminal (`Ctrl+``):
+
 ```bash
 cd ~/agent-course
 git init
@@ -139,5 +142,7 @@ git commit -m "Module 1: first agent with web search, memory, and persona"
 git remote add origin https://github.com/dsridhar2110/agent-projects.git
 git push -u origin main
 ```
+
+> 💡 **Cursor tip:** You can also use Cursor's built-in Source Control panel (the branch icon in the left sidebar) to stage, commit and push without touching the terminal.
 
 **You have built an agent. Next: make it live on your phone via OpenClaw.**

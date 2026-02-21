@@ -52,6 +52,8 @@ This module takes you through all of that, step by step.
 
 ### Step 1: Install OpenClaw
 
+In Cursor's terminal (`Ctrl+``):
+
 ```bash
 # Clone the repository
 git clone https://github.com/openclaw/openclaw.git ~/openclaw
@@ -99,10 +101,14 @@ Back in the setup wizard (or in `~/.openclaw/config.json` if setup already finis
 }
 ```
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"Show me how to add my Telegram bot token to the OpenClaw config.json file. My token is [PASTE YOUR TOKEN]. The config.json is at ~/.openclaw/config.json. Show me the full config.json structure with the telegram channel enabled, OpenAI as the provider, and gpt-4o as the model."_
 
 ### Step 4: Start OpenClaw
+
+> 💡 **Cursor tip:** Open `~/openclaw` as a **second window** in Cursor (`File → New Window → Open Folder → openclaw`). This way you have one Cursor window for your agent-course code and one for your OpenClaw extensions. Both windows share the same Cursor AI context.
+
+In the openclaw Cursor window's terminal (`Ctrl+``):
 
 ```bash
 cd ~/openclaw
@@ -200,12 +206,13 @@ google-calendar  → Read/write Google Calendar events (needs auth)
 
 Skills are off by default. Turn them on in `~/.openclaw/config.json`:
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"I want to activate the following built-in OpenClaw skills in my config.json: web-search, url-reader, memory-write, memory-read, read-file. Show me exactly how to enable these skills in the `~/.openclaw/config.json` file. Show the full config.json with the openai provider set to gpt-4o, the telegram channel with a placeholder token, and these 5 skills enabled."_
 
-After editing config.json, restart OpenClaw:
+After editing config.json in Cursor, save it (`Cmd+S`), then restart OpenClaw in Cursor's terminal:
+
 ```bash
-# Ctrl+C to stop, then:
+# Ctrl+C to stop the running process, then:
 pnpm dev
 ```
 
@@ -245,7 +252,7 @@ Think about what a perfect human assistant would need to know about you to be ge
 
 Open `~/.openclaw/workspaces/default/MEMORY.md` in Cursor.
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"I need to write a comprehensive MEMORY.md file for my OpenClaw personal AI agent. This file is read by the agent before every conversation, so it should contain everything the agent needs to know to help me effectively. Create a detailed MEMORY.md with these sections:\n\n1. **Identity** — Name: Deekshita Sridhar. Role: Data Scientist & Agentic AI Engineer. Location: [your city]. GitHub: dsridhar2110.\n\n2. **Career Status** — Currently job hunting. Looking for: Senior Data Scientist or ML Engineer roles with agentic AI components. Prefer: remote-first or hybrid. Open to: contract or permanent. Target industries: tech, fintech, healthtech, AI-native companies.\n\n3. **Job Preferences (Specific)** — What I want (must-haves), what I prefer (nice-to-haves), and deal-breakers (will immediately disqualify). Make these specific and opinionated: e.g., no pure banking/insurance, no roles where ML is just dashboards.\n\n4. **Technical Skills** — Group by: core strengths (Python, LangChain, LangGraph, OpenClaw, sklearn, PyTorch, SQL), growing skills (multi-agent systems, RAG, vector DBs), and tools (Tableau, Spark, Docker, GitHub).\n\n5. **Conversation Style Preferences** — How the agent should communicate with me. Example: direct and concise, no unnecessary preambles, use bullet points for lists, ask clarifying questions before starting big tasks.\n\n6. **Projects** — Brief description of each GitHub project (agent will use this to answer questions about my work).\n\n7. **Daily Routine Notes** — When I'm typically working, how I prefer tasks organised.\n\nFormat as clean, well-organised markdown."_
 
 Fill in every placeholder with your real information. The MEMORY.md is most powerful when it's specific:
@@ -330,17 +337,18 @@ The single most important thing about the `description` field: **it is a prompt 
 
 ### Build the GitHub Profile Skill
 
-Create `~/openclaw/extensions/tools/github-profile.ts`:
+In the openclaw Cursor window, navigate to `extensions/tools/` in the Explorer. Open Cursor Agent (`Cmd+I`), make sure "Agent" is selected in the dropdown. The file will be created directly in the correct folder.
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"Create a TypeScript file called `github-profile.ts` for an OpenClaw AgentSkill. This is placed in the extensions/tools/ directory. The file should:\n\n1. Export a `skill` object with:\n   - name: 'get_github_profile'\n   - description: Detailed description telling the LLM to use this when the user asks about their GitHub projects, repositories, or code work. Should describe that it returns a formatted markdown summary.\n   - parameters: JSON Schema with one required string property 'username' (the GitHub username to look up)\n\n2. Export an async `handler` function that:\n   - Fetches https://api.github.com/users/{username} for the profile\n   - Fetches https://api.github.com/users/{username}/repos?sort=pushed&per_page=15 for repos\n   - Filters out forked repositories\n   - Returns a formatted markdown string with: display name, bio, location, followers, following, public repos count, then a numbered list of top 10 repos showing: repo name (as bold), description, primary language, star count, last updated date\n   - Uses native fetch (Node.js 22+)\n   - Handles 404 (user not found), rate limit errors, and network errors with helpful messages\n\nAdd a comment at the top: '// OpenClaw AgentSkill — GitHub Profile Reader'"_
 
 ### Register the Skill
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"Show me how to register the custom skill 'get_github_profile' from the file extensions/tools/github-profile.ts in the ~/.openclaw/config.json file. I already have web-search, url-reader, memory-write, memory-read, and read-file skills enabled. Add the github-profile skill to the existing config without removing anything."_
 
-Restart and test:
+Restart OpenClaw in Cursor's terminal (`Ctrl+C` to stop, then):
+
 ```bash
 pnpm dev
 ```
@@ -361,7 +369,7 @@ This skill gives your agent on-demand access to your full MEMORY.md. Without it,
 
 Create `~/openclaw/extensions/tools/profile-context.ts`:
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"Create a TypeScript OpenClaw AgentSkill file called profile-context.ts. Requirements:\n\n1. skill object:\n   - name: 'get_my_profile'\n   - description: Tell the LLM to use this whenever it needs to recall details about the user — their preferences, career goals, skills, job preferences. Say it reads the user's personal profile document.\n   - parameters: empty object (no parameters needed)\n\n2. handler function:\n   - Uses Node.js fs/promises to read the file at path.join(os.homedir(), '.openclaw/workspaces/default/MEMORY.md')\n   - Returns the full file content as a string\n   - If the file doesn't exist, returns 'MEMORY.md not found. Please create it at ~/.openclaw/workspaces/default/MEMORY.md'\n   - Import os from 'os' and path from 'path' and { readFile } from 'fs/promises'\n\nComment at top: '// OpenClaw AgentSkill — Profile Context Loader'"_
 
 ### Skill 3: Memory Journal
@@ -370,12 +378,12 @@ This skill lets your agent save notes that persist between conversations. The ag
 
 Create `~/openclaw/extensions/tools/memory-journal.ts`:
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"Create a TypeScript OpenClaw AgentSkill file called memory-journal.ts with TWO skills (export them as skill1 and skill2, and handler1 and handler2 — or if OpenClaw supports multiple exports per file, use that pattern. If not, create two separate files):\n\nSkill 1 - add_memory:\n- name: 'add_memory'\n- description: Use this when the user says 'remember', 'note this', 'save this', or after any important interaction worth recording. Saves a timestamped note.\n- parameters: one required string 'note'\n- handler: Appends the note with a timestamp to ~/.openclaw/workspaces/default/memory/YYYY-MM-DD.md (use today's date for filename). Creates the file and any missing directories. Returns 'Memory saved: [note]'\n\nSkill 2 - recall_memory:\n- name: 'recall_memory'\n- description: Use this when the user asks what was noted recently, what happened today/yesterday, or asks the agent to recall something.\n- parameters: one optional string 'date' (defaults to today in YYYY-MM-DD format)\n- handler: Reads ~/.openclaw/workspaces/default/memory/{date}.md and returns the content, or 'No notes for {date}.' if file doesn't exist."_
 
 ### Register All New Skills and Test
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
 > _"Update my ~/.openclaw/config.json to add the new skills: get_my_profile (from extensions/tools/profile-context.ts), add_memory and recall_memory (from extensions/tools/memory-journal.ts). Show me the full updated config file."_
 
 Restart:

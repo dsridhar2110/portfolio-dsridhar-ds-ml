@@ -386,7 +386,13 @@ The orchestrator delegates. Each specialist does one thing perfectly. This is wh
 
 ## Day 2 — Environment Setup
 
+> 💡 **All terminal commands in this course run in Cursor's integrated terminal.**
+> Open it with `Ctrl+`` (backtick) or from the top menu: **Terminal → New Terminal**.
+> Your working directory in the terminal should always match the module folder you're in (check the path shown in the terminal prompt).
+
 ### Step 1: Check Your Tools
+
+Open Cursor's terminal (`Ctrl+``) and run:
 
 ```bash
 # Python — needs 3.11+
@@ -404,6 +410,8 @@ pnpm --version
 
 ### Step 2: Create Your Workspace
 
+In Cursor's terminal:
+
 ```bash
 mkdir ~/agent-course
 cd ~/agent-course
@@ -413,10 +421,15 @@ source venv/bin/activate
 # You'll see (venv) in your prompt — this means you're in the right environment
 ```
 
+After this, open the `~/agent-course` folder in Cursor: **File → Open Folder → select agent-course**. You'll see the module folders in the Explorer panel. This is your workspace for the entire course.
+
 ### Step 3: Install Python Dependencies
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
+> *(Cmd+I opens the Agent panel. Make sure the dropdown at the top says "Agent", not "Ask" or "Edit")*
 > _"Create a `requirements.txt` file for a Python agentic AI project. Include these groups, with a comment heading above each group explaining what it's for:\n\nGroup 1 - LLM frameworks: langchain>=0.3,<0.4, langchain-openai, langchain-anthropic, langchain-community, langgraph, openai, anthropic\n\nGroup 2 - Environment and utilities: python-dotenv, requests, beautifulsoup4\n\nGroup 3 - Web search and scraping: duckduckgo-search, playwright\n\nGroup 4 - Data and vector store: pandas, numpy, chromadb\n\nGroup 5 - Google integrations: google-auth-oauthlib, google-api-python-client\n\nPin major versions only where needed. Add a note at the top: 'Run: pip install -r requirements.txt && playwright install chromium'"_
+
+In Cursor's terminal (`Ctrl+``):
 
 ```bash
 pip install -r requirements.txt
@@ -444,8 +457,11 @@ __pycache__/
 
 ### Step 5: Verify Setup
 
-> 💬 **Cursor Prompt**
+> 💬 **Cursor Agent — Cmd+I**
+> *(Make sure agent-course is your open workspace in Cursor. Cursor Agent will create the file in the workspace root automatically.)*
 > _"Create `verify_setup.py`. It should: (1) Load .env with python-dotenv. (2) Print 'OpenAI key: ✓' if OPENAI_API_KEY is set. (3) Call the OpenAI API: 'Say hello in exactly one sentence.' Print the response. (4) Print '🚀 Setup complete — you're ready to build agents.' Handle all errors with a clear message explaining what's missing."_
+
+In Cursor's terminal (`Ctrl+``):
 
 ```bash
 python verify_setup.py
